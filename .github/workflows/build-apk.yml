@@ -14,7 +14,12 @@ jobs:
 
       - name: Extract DuitoCek ZIP
         run: |
-          if [ -f DuitoCek-v2.zip ]; then
+          if [ -f DuitoCek-v3.zip ]; then
+            echo "Extracting DuitoCek-v3.zip..."
+            unzip -o DuitoCek-v3.zip -d /tmp/duitocek_src
+            rm -rf /tmp/duitocek_src/DuitoCek/.github
+            cp -rf /tmp/duitocek_src/DuitoCek/. .
+          elif [ -f DuitoCek-v2.zip ]; then
             echo "Extracting DuitoCek-v2.zip..."
             unzip -o DuitoCek-v2.zip -d /tmp/duitocek_src
             rm -rf /tmp/duitocek_src/DuitoCek/.github
