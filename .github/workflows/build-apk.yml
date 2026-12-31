@@ -16,7 +16,8 @@ jobs:
         run: |
           if [ -f DuitoCek.zip ]; then
             unzip -o DuitoCek.zip -d /tmp/duitocek_src
-            cp -rn /tmp/duitocek_src/DuitoCek/. .
+            rm -rf /tmp/duitocek_src/DuitoCek/.github
+            cp -rf /tmp/duitocek_src/DuitoCek/. .
           fi
 
       - name: Setup JDK 17
@@ -25,8 +26,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK 34
+        run: |
+          SDKM=$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -n 1)
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
