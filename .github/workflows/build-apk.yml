@@ -12,9 +12,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract DuitoCek.zip
+      - name: Extract DuitoCek ZIP
         run: |
-          if [ -f DuitoCek.zip ]; then
+          if [ -f DuitoCek-v2.zip ]; then
+            echo "Extracting DuitoCek-v2.zip..."
+            unzip -o DuitoCek-v2.zip -d /tmp/duitocek_src
+            rm -rf /tmp/duitocek_src/DuitoCek/.github
+            cp -rf /tmp/duitocek_src/DuitoCek/. .
+          elif [ -f DuitoCek.zip ]; then
+            echo "Extracting DuitoCek.zip..."
             unzip -o DuitoCek.zip -d /tmp/duitocek_src
             rm -rf /tmp/duitocek_src/DuitoCek/.github
             cp -rf /tmp/duitocek_src/DuitoCek/. .
