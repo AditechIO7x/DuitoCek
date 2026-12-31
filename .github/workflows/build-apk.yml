@@ -20,6 +20,30 @@ jobs:
             cp -rf /tmp/duitocek_src/DuitoCek/. .
           fi
 
+      - name: Patch CommonComponents.kt
+        run: |
+          python3 - << 'PY'
+          p = "app/src/main/java/com/duitocek/app/ui/components/CommonComponents.kt"
+          with open(p, "r", encoding="utf-8") as f:
+              s = f.read()
+          if "import androidx.compose.foundation.layout.padding" not in s:
+              s = s.replace(
+                  "import androidx.compose.foundation.layout.height\n",
+                  "import androidx.compose.foundation.layout.height\nimport androidx.compose.foundation.layout.padding\n"
+              )
+          if "import androidx.compose.ui.text.TextStyle" not in s:
+              s = s.replace(
+                  "import androidx.compose.ui.text.font.FontWeight\n",
+                  "import androidx.compose.ui.text.TextStyle\nimport androidx.compose.ui.text.font.FontWeight\n"
+              )
+          s = s.replace(
+              "style = MaterialTheme.typography.displayLarge",
+              "style: TextStyle = MaterialTheme.typography.displayLarge"
+          )
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(s)
+          PY
+
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
@@ -36,6 +60,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.5'
+          cache-disabled: true
 
       - name: Ensure Gradle Wrapper
         run: |
